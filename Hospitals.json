@@ -1,0 +1,110 @@
+[
+  {
+    "IDname": "HOS_DAIROUT",
+    "Name": "مستشفى ديروط العام",
+    "City": "Dairout",
+    "Level": 1,
+    "ER_Beds": 15,
+    "ICU_Beds": 32,
+    "Coordinates": {
+      "lat": 27.56659,
+      "lon": 30.80689
+    }
+  },
+  {
+    "IDname": "HOS_ASSUIT_UNI",
+    "Name": "مستشفيات جامعة أسيوط",
+    "City": "Assuit",
+    "Level": 1,
+    "ER_Beds": 25,
+    "ICU_Beds": 68,
+    "Coordinates": {
+      "lat": 27.185,
+      "lon": 31.1662
+    }
+  },
+  {
+    "IDname": "HOS_ABUTIJ",
+    "Name": "مستشفى أبوتيج النموذجي",
+    "City": "Abu Tij",
+    "Level": 1,
+    "ER_Beds": 18,
+    "ICU_Beds": 50,
+    "Coordinates": {
+      "lat": 27.05337,
+      "lon": 31.31544
+    }
+  },
+  {
+    "IDname": "HOS_MANFALOUT",
+    "Name": "مستشفى منفلوط المركزي",
+    "City": "Manfalout",
+    "Level": 1,
+    "ER_Beds": 14,
+    "ICU_Beds": 30,
+    "Coordinates": {
+      "lat": 27.31053,
+      "lon": 30.96719
+    }
+  },
+  {
+    "IDname": "HOS_NEWASSUIT",
+    "Name": "مستشفى أسيوط الجديدة الجامعي",
+    "City": "New Assuit",
+    "Level": 2,
+    "ER_Beds": 10,
+    "ICU_Beds": 16,
+    "Coordinates": {
+      "lat": 27.27459,
+      "lon": 31.29449
+    }
+  },
+  {
+    "IDname": "HOS_TIMA",
+    "Name": "مستشفى طما المركزي",
+    "City": "Tima",
+    "Level": 2,
+    "ER_Beds": 12,
+    "ICU_Beds": 22,
+    "Coordinates": {
+      "lat": 26.89688,
+      "lon": 31.44209
+    }
+  },
+  {
+    "IDname": "HOS_QUOSIA",
+    "Name": "مستشفى القوصية المركزي",
+    "City": "Al Quosia",
+    "Level": 3,
+    "ER_Beds": 10,
+    "ICU_Beds": 15,
+    "Coordinates": {
+      "lat": 27.44313,
+      "lon": 30.81957
+    }
+  },
+  {
+    "IDname": "HOS_SEDFA",
+    "Name": "مستشفى صدفا المركزي",
+    "City": "Sedfa",
+    "Level": 3,
+    "ER_Beds": 8,
+    "ICU_Beds": 12,
+    "Coordinates": {
+      "lat": 26.96492,
+      "lon": 31.38335
+    }
+  },
+  {
+    "IDname": "HOS_GHANAYEM",
+    "Name": "مستشفى الغنايم المركزي",
+    "City": "Ghanayem",
+    "Level": 3,
+    "ER_Beds": 8,
+    "ICU_Beds": 10,
+    "Coordinates": {
+      "lat": 26.88546,
+      "lon": 31.32017
+    }
+  }
+]

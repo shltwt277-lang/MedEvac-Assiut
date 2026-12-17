@@ -1,0 +1,164 @@
+[
+  {
+    "IDname": "AMP_DAIROUT2",
+    "Name": "اسعاف مستشفى ديروط",
+    "Amp_Count": 3,
+    "Coordinates": {
+      "lat": 27.55743,
+      "lon": 30.81284
+    }
+  },
+  {
+    "IDname": "AMP_DAIROUT1",
+    "Name": "اسعاف محور ديروط",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.536,
+      "lon": 30.80699
+    }
+  },
+  {
+    "IDname": "AMP_QUOSIA2",
+    "Name": "اسعاف مستشفى القوصية",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.44014,
+      "lon": 30.82155
+    }
+  },
+  {
+    "IDname": "AMP_QUOSIA1",
+    "Name": "اسعاف طريق القوصية",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.44107,
+      "lon": 30.82743
+    }
+  },
+  {
+    "IDname": "AMP_MANFALOUT1",
+    "Name": "اسعاف مستشفى منفلوط",
+    "Amp_Count": 3,
+    "Coordinates": {
+      "lat": 27.30768,
+      "lon": 30.96981
+    }
+  },
+  {
+    "IDname": "AMP_MANFALOUT2",
+    "Name": "اسعاف طريق منفلوط",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.25953,
+      "lon": 31.02165
+    }
+  },
+  {
+    "IDname": "AMP_ASSUIT2",
+    "Name": "اسعاف الأزهر أسيوط",
+    "Amp_Count": 3,
+    "Coordinates": {
+      "lat": 27.19589,
+      "lon": 31.17634
+    }
+  },
+  {
+    "IDname": "AMP_ASSUIT1",
+    "Name": "اسعاف مستشفى أسيوط",
+    "Amp_Count": 5,
+    "Coordinates": {
+      "lat": 27.18059,
+      "lon": 31.17676
+    }
+  },
+  {
+    "IDname": "AMP_NEWASSUIT2",
+    "Name": "اسعاف طريق أسيوط الجديدة",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.20285,
+      "lon": 31.19721
+    }
+  },
+  {
+    "IDname": "AMP_NEWASSUIT1",
+    "Name": "اسعاف الرحاب",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.25741,
+      "lon": 31.34633
+    }
+  },
+  {
+    "IDname": "AMP_MATIAA",
+    "Name": "اسعاف المطيعة",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.13994,
+      "lon": 31.29641
+    }
+  },
+  {
+    "IDname": "AMP_ABUTIJ1",
+    "Name": "اسعاف الفليو",
+    "Amp_Count": 3,
+    "Coordinates": {
+      "lat": 27.06555,
+      "lon": 31.31021
+    }
+  },
+  {
+    "IDname": "AMP_ABUTIJ2",
+    "Name": "اسعاف مستشفى أبوتيج",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 27.04336,
+      "lon": 31.32782
+    }
+  },
+  {
+    "IDname": "AMP_SIDFA2",
+    "Name": "اسعاف مستشفى صدفا",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 26.96469,
+      "lon": 31.37861
+    }
+  },
+  {
+    "IDname": "AMP_SIDFA1",
+    "Name": "اسعاف طريق صدفا",
+    "Amp_Count": 1,
+    "Coordinates": {
+      "lat": 26.9627,
+      "lon": 31.38819
+    }
+  },
+  {
+    "IDname": "AMP_TIMA2",
+    "Name": "اسعاف مستشفى طما",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 26.89688,
+      "lon": 31.44209
+    }
+  },
+  {
+    "IDname": "AMP_TIMA1",
+    "Name": "اسعاف طريق طما",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 26.90301,
+      "lon": 31.43442
+    }
+  },
+  {
+    "IDname": "AMP_GHANAYEM",
+    "Name": "اسعاف مستشفى الغنايم",
+    "Amp_Count": 2,
+    "Coordinates": {
+      "lat": 26.88343,
+      "lon": 31.31958
+    }
+  }
+]
