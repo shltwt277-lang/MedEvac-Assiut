@@ -1,0 +1,187 @@
+# 🚑 MedEvac – Assiut
+**Emergency Response & Mass Casualty Discrete-Event Simulation System**
+
+A comprehensive 5-layer simulation and optimization framework modeled on the real-world geography, road network, hospitals, and ambulance fleet of **Assiut Governorate, Egypt**. Built to evaluate emergency medical dispatch strategies under normal, congested, and mass-casualty conditions using **Discrete-Event Simulation (SimPy)** and **Multi-Stage Queueing Theory**.
+
+---
+
+## 📌 Table of Contents
+- [Project Overview](#-project-overview)
+- [System Architecture (5 Layers)](#-system-architecture-5-layers)
+- [Queueing Theory Formulation](#-queueing-theory-formulation)
+- [Operational Scenarios & Dispatch Strategies](#-operational-scenarios--dispatch-strategies)
+- [Key Performance Indicators (KPIs)](#-key-performance-indicators-kpis)
+- [Repository Structure](#-repository-structure)
+- [Installation & Setup](#-installation--setup)
+- [Usage & Running Experiments](#-usage--running-experiments)
+- [Interactive Dashboard](#-interactive-dashboard)
+- [Team & Supervision](#-team--supervision)
+
+---
+
+## 🌍 Project Overview
+In emergency medical systems, every minute of delay directly translates to clinical deterioration or loss of life. **Assiut Governorate** spans an elongated linear corridor along the Nile River (from Dairut in the north to Al Ghanayim and Sedfa in the south), where centralized tertiary care in Assiut City creates severe hospital bottlenecks during surges.
+
+**MedEvac – Assiut** replaces static averages with a dynamic, spatially grounded simulation containing:
+- **2,551** road network nodes & **2,557** directed road edges (weighted by travel time).
+- **42** active ambulance units distributed across real regional stations.
+- **9** real hospitals with actual `ER` and `ICU` bed capacities and capability tiers (`Level 1: Advanced`, `Level 2: General`, `Level 3: Primary`).
+
+---
+
+## 🏗️ System Architecture (5 Layers)
+
+| Layer | Module | Responsibility |
+| :--- | :--- | :--- |
+| **Layer 1** | Road Network & Data | Parses real Assiut KML maps into a directed weighted `NetworkX` graph (`time_min` edge weights) and loads hospital/ambulance JSON & CSV datasets. |
+| **Layer 2** | Incident & Scenario Generator | Generates Poisson-distributed casualties, initial triage classes (`Red`, `Yellow`, `Green`), critical survival windows ($T_{\text{crit}}$), service durations, and dynamic traffic multipliers. |
+| **Layer 3** | Simulation Core (`SimPy`) | Executes the patient lifecycle via `simulation coreE.py`, managing nearest-available ambulance dispatch (`AmbulancePool`), priority hospital beds, and dynamic aging/reneging monitors. |
+| **Layer 4** | Dispatch Strategies | Pluggable routing policies (`strategies.py`) that select the optimal receiving hospital at the moment of patient loading. |
+| **Layer 5** | Analytics & Dashboard | Runs matched-seed paired replications (`analytics.py`), validates result integrity (`validation.py`), computes 95% confidence intervals, and serves an interactive `Streamlit` dashboard (`app.py`). |
+
+---
+
+## 📐 Queueing Theory Formulation
+The system is modeled as a **Two-Stage Tandem Priority Queueing Network with Dynamic Deterioration (Aging) and Reneging**:
+
+1. **Stage 1 — Ambulance Fleet (`M / G / 42`):**
+   - **Arrivals ($M$):** Emergency incidents arrive following a Poisson process.
+   - **Service ($G$):** General service time comprising travel-to-scene, loading (4 min), transport-to-hospital, unloading (2 min), return-to-base, and cleaning (5 min).
+   - **Dispatch Rule:** Spatial nearest-available ambulance dispatch (`AmbulancePool`) rather than naive FIFO, minimizing cross-governorate travel delays.
+
+2. **Stage 2 — Hospitals (`G / G / c / PR`):**
+   - Incoming patients split into two independent non-preemptive `simpy.PriorityResource` queues per hospital:
+     - **ICU Queue (`G / G / c_ICU / PR`):** Dedicated exclusively to critical **`Red`** cases (`Priority 1`).
+     - **ER Queue (`G / G / c_ER / PR`):** Serves **`Yellow`** (`Priority 2`) ahead of **`Green`** (`Priority 3`).
+
+3. **Dynamic Deterioration & Reneging:**
+   - **Aging (`Yellow → Red`):** Any `Yellow` patient waiting more than **45 minutes** without treatment escalates to `Red` and is redirected to the `ICU` queue with a 30-minute critical window.
+   - **Reneging (`Deceased`):** If a `Red` patient exceeds their critical survival time ($T_{\text{crit}}$) before treatment begins, they immediately exit the queue (`death_event`), freeing reserved ambulance/bed resources.
+
+---
+
+## ⚖️ Operational Scenarios & Dispatch Strategies
+
+### Scenarios
+1. **`Baseline`:** Normal daily incident arrival rate and free-flow road network speeds (60 km/h).
+2. **`Rush_Hour`:** Dynamic traffic congestion multipliers applied to road travel times.
+3. **`Mass_Casualty`:** High-intensity surge event stressing both the 42-ambulance fleet and hospital ICU/ER capacities.
+
+### Hospital Dispatch Strategies
+1. **`Nearest` (Greedy Baseline):** Routes strictly to the closest hospital by travel time, ignoring bed occupancy.
+2. **`Load_Balanced` (Congestion-Aware):** Balances travel time with real-time ER/ICU bed utilization to prevent single-hospital collapse.
+3. **`Triage_Aware` (Clinical Capability Match):** Matches patient severity (`Red`/`Yellow`/`Green`) with hospital capability tier (`Advanced`/`General`/`Primary`) and available capacity to protect ICU beds for critical victims.
+
+---
+
+## 📊 Key Performance Indicators (KPIs)
+All comparisons use a **Matched-Seed Paired Design** ($3 \text{ scenarios} \times 3 \text{ strategies} \times 30 \text{ replications} = \mathbf{270\text{ runs}}$) with 95% confidence intervals ($\text{Mean} \pm 1.96 \times \frac{\text{SD}}{\sqrt{N}}$):
+
+- **Overall Survival Rate:** Percentage of victims successfully treated (`Outcome == "Treated"`).
+- **Red-Triage Survival Rate:** Survival rate for initial `Red` critical victims.
+- **Mean Hospital Wait Time:** Average queueing delay for an ER/ICU bed upon arrival.
+- **Mean Ambulance & Response Time:** Dispatch delay and transit time from incident onset to ambulance arrival.
+- **Yellow-to-Red Aging Rate:** Proportion of `Yellow` victims that clinically deteriorated to `Red` due to waiting delays.
+- **Mean Survivor System Time:** Total elapsed time from incident to treatment completion (`Treatment_End - Incident_Time`).
+
+---
+
+## 📂 Repository Structure
+```text
+Combined/
+├── Data/
+│   ├── Ampulance.csv
+│   └── Hospitals.csv
+├── Layer 1/
+│   ├── Ampulance.json
+│   ├── Hospitals.json
+│   ├── MED_EVAC_Project.kml
+│   └── Road Network.py
+├── Layer 2/
+│   └── layer2_scenario.py
+├── Layer 3/
+│   └── simulation coreE.py          # Active & approved SimPy core
+├── Layer 4/
+│   └── strategies.py                # Nearest, Load_Balanced, Triage_Aware
+└── Layer 5/
+    ├── analytics.py                 # Experiment runner & KPI/CI calculator
+    ├── validation.py                # Automated output sanity checks
+    ├── app.py                       # Streamlit analytics dashboard & map
+    ├── layer5_raw_results.csv       # Generated per-victim logs
+    ├── layer5_replication_metrics.csv
+    └── layer5_summary.csv
+```
+
+---
+
+## 💻 Installation & Setup
+
+1. **Clone or extract the project** and navigate to the `Combined` directory:
+   ```bash
+   cd Combined
+   ```
+
+2. **Install required Python dependencies:**
+   ```bash
+   pip install simpy networkx pandas numpy scipy matplotlib plotly folium streamlit streamlit-folium fastkml shapely geopy
+   ```
+
+---
+
+## 🚀 Usage & Running Experiments
+
+Always run commands from inside the `Combined` root folder.
+
+### 1. Quick Sanity Check (2 replications, Baseline + Nearest)
+```powershell
+python "Layer 5/analytics.py" --replications 2 --scenarios Baseline --strategies Nearest
+```
+
+### 2. Medium Validation Run (30 replications, Baseline + Nearest)
+```powershell
+python "Layer 5/analytics.py" --replications 30 --scenarios Baseline --strategies Nearest
+```
+
+### 3. Single-Scenario Strategy Comparison (90 runs)
+```powershell
+python "Layer 5/analytics.py" --replications 30 --scenarios Mass_Casualty
+```
+
+### 4. Full Experimental Suite (270 runs: 3 × 3 × 30)
+```powershell
+python "Layer 5/analytics.py"
+```
+
+Outputs are automatically validated and saved inside `Layer 5/` as:
+- `layer5_raw_results.csv`
+- `layer5_replication_metrics.csv`
+- `layer5_summary.csv`
+
+---
+
+## 📈 Interactive Dashboard
+Once experiments have been executed, launch the interactive Streamlit dashboard (featuring scenario/strategy filters, KPI cards, comparison charts, and the Assiut Folium map):
+
+```powershell
+streamlit run "Layer 5/app.py"
+```
+
+---
+
+## 👥 Team & Supervision
+**Course:** Modeling & Simulation (`BAS221`) — Faculty of Computers & Artificial Intelligence, Sphinx University  
+**Instructor:** Dr. Amr A. Hassanain
+
+| # | Name | ID | Role |
+| :-: | :--- | :---: | :--- |
+| 1 | **Mohamed Abdelhafiz Hassan** | `42510206` | Team Leader · Introduction & Assiut Data |
+| 2 | **Khadeja Mohamed Hassan** | `42510088` | Layer 1 · Road Network Graph |
+| 3 | **Alaa Khaled Hamed** | `42510116` | Layer 2 · Incident Generation & Triage |
+| 4 | **Napawy Said Helmy** | `42510260` | Layer 2 · Scenarios & Traffic |
+| 5 | **Salma Alhossiny Omar** | `42510113` | Layer 3 · Queueing Theory (`M/G/42`, `G/G/c/PR`) |
+| 6 | **Sohila Kamel Hosny** | `42510089` | Layer 3 · Dynamic Aging & Reneging |
+| 7 | **Mera Gerges Sobhy** | `42510621` | Layer 4 · Nearest & Load-Balanced Policies |
+| 8 | **Alzhraa Ali Abd Rahman** | `42510097` | Layer 4 · Triage-Aware Routing |
+| 9 | **Merna Edwar Kamel** | `42520007` | Layer 5 · Paired Experimental Design |
+| 10 | **Maraim Ashraf** | `42510098` | Layer 5 · Results & KPIs |
+| 11 | **Karim Abu_elso'ud Hashim** | `42510350` | Live Dashboard Demo & Closing |
